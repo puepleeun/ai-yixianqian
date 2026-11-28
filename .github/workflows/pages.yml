@@ -21,9 +21,19 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare public files
+        run: |
+          mkdir -p _site/assets
+          cp index.html style.css engine.js cloud.js guests.js _site/
+          cp assets/* _site/assets/
+          touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          name: github-pages
+          path: _site
+          retention-days: 1
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
