@@ -43,7 +43,7 @@ jobs:
             const oidc = await core.getIDToken();
             const result = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
               ...context.repo,
-              artifact_id: process.env.PAGES_ARTIFACT_ID,
+              artifact_id: Number(process.env.PAGES_ARTIFACT_ID),
               pages_build_version: context.sha,
               oidc_token: oidc
             });
